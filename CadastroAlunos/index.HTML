@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcolheMente - Cadastro de Aluno</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+
+<body>
+    <!-- O Header deve ser idêntico ao das outras páginas para manter a consistência -->
+    <header class="header">
+        <div class="logo-container">
+            <img src="../Home/logo.png" class="logo-img" alt="Logo AcolheMente">
+            <span class="logo-text">AcolheMente</span>
+        </div>
+
+        <div class="actions">
+            <button id="theme-toggle" class="icon-btn-plain" title="Alternar Tema">
+                <img src="../Home/sun.png" id="theme-icon-light" style="display:none;" class="header-icon" alt="Claro">
+                <img src="../Home/moon.png" id="theme-icon-dark" class="header-icon" alt="Escuro">
+            </button>
+
+            <div class="user-profile">
+                <span class="user-name">João Silva</span>
+                <img src="../Home/user.png" class="header-icon" alt="Foto do Usuário">
+            </div>
+
+            <button id="btnLogout" class="icon-btn-plain logout-btn" title="Sair">
+                <img src="../Home/exit.png" class="header-icon" alt="Sair">
+            </button>
+        </div>
+    </header>
+
+    <nav class="subnav" id="subNav" style="display:none;">
+        <a href="../Alunos/index.html"          class="subnav-link">📋 Alunos</a>
+        <a href="../CadastroAlunos/index.html"  class="subnav-link active">➕ Cadastrar Aluno</a>
+        <a href="../GestaoDeUsuario/index.html" class="subnav-link">👥 Gestão de Usuários</a>
+    </nav>    
+
+    <main class="container">
+        <form id="formCadastro">
+            <div class="form-title-container">
+                <h2 class="title">Cadastro de Novo Aluno</h2>
+                <p class="subtitle">Preencha todos os dados obrigatórios para prosseguir</p>
+            </div>
+
+            <div class="form-header-row">
+                <div class="photo-container" id="photo-box">
+                    <img id="foto-preview" src="" style="display: none;"> 
+                    <input type="file" id="foto-upload" accept="image/*" required>
+                    <div class="photo-overlay" id="photo-text">Clique aqui para adicionar a foto *</div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO ALUNO -->
+            <fieldset>
+                <legend>Dados do Aluno</legend>
+                <div class="row">
+                    <input type="text" id="nome" placeholder="Nome Completo" maxlength="60" required class="full-width">    
+                    <input type="text" id="ra" placeholder="RA" pattern="\d+" title="Apenas números são permitidos" required>
+                    <input type="text" id="turma" placeholder="Turma (Ex: 4º Ano B)" maxlength="10" required>
+                </div>
+                <div class="row">
+                    <input type="text" placeholder="CPF" required class="mask-cpf">
+                    <input type="text" placeholder="RG" required class="mask-rg">
+                    <input type="date" required title="Data de Nascimento do Aluno">
+                    <select required>
+                        <option value="">Sexo</option>
+                        <option>Masculino</option>
+                        <option>Feminino</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Endereço do Aluno</legend>
+                <div class="row">
+                    <input type="text" id="cep" placeholder="CEP" class="mask-cep" maxlength="9" required>
+                    <input type="text" id="rua" placeholder="Rua / Logradouro" maxlength="100" required class="grow">
+                    <input type="text" id="numero" placeholder="Número" maxlength="10" required>
+                </div>
+                <div class="row">
+                    <input type="text" id="complemento" placeholder="Complemento (opcional)" maxlength="60">
+                    <input type="text" id="bairro" placeholder="Bairro" maxlength="60" required>
+                    <input type="text" id="cidade" placeholder="Cidade" maxlength="60" required>
+                    <select id="estado" required>
+                        <option value="">Estado (UF)</option>
+                        <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+                        <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+                        <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+                        <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+                        <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+                        <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+                        <option selected>SP</option><option>SE</option><option>TO</option>
+                    </select>
+                </div>
+            </fieldset>
+            
+            <fieldset>
+                <legend>Histórico de Crises / Surtos</legend>
+                <p class="aviso-info" style="color: #0369a1; background: rgba(3,105,161,0.08);">
+                    * Registre episódios anteriores: escola, casa ou outros ambientes.
+                </p>
+                <div class="row">
+                    <textarea id="historicoCrises" 
+                            placeholder="Descreva os episódios anteriores: data aproximada, local, gatilhos, duração e como foi tratado..." 
+                            rows="5">
+                    </textarea>
+                </div>
+            </fieldset>            
+
+            <!-- SEÇÃO RESPONSÁVEIS -->
+            <fieldset id="sectionResponsaveis">
+                <legend>Responsáveis <button type="button" id="addResponsavel" class="btn-add">+</button></legend>
+                <!-- Os campos de responsáveis serão inseridos aqui pelo JS -->
+            </fieldset>
+
+            <!-- INFORMAÇÕES ESPECIAIS -->
+            <fieldset>
+            <legend>Informações Especiais</legend>
+            <!-- Lembrete de prazo (Heurística de Ajuda) -->
+                <p class="prazo-aviso">* O laudo médico pode ser enviado em até 7 dias após o cadastro.</p>
+            
+                <div class="row">
+                    <input type="text" placeholder="Tipo de transtorno(s)" required>
+                    <input type="text" placeholder="Nível (se houver)" required>
+                    <input type="text" placeholder="Medicação" required>
+                </div>
+            
+                <div class="row">
+                    <textarea placeholder="Recomendações/Estratégias" required></textarea>
+                    <div class="file-drop-area">
+                        <span>Laudo Médico (Opcional agora)</span>
+                        <input type="file" id="laudo-file" accept=".pdf">
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primario">Finalizar Cadastro</button>
+            </div>
+        </form>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

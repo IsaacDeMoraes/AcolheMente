@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcolheMente - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+
+    <div class="logo-container">
+        <img src="logo.png" alt="Logo do Sistema" class="logo-img">
+        <span class="logo-text">AcolheMente</span>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="inputBusca" placeholder="Buscar escola ou cargo...">
+    </div>
+
+   <div class="actions">
+    <button id="theme-toggle" class="icon-btn-plain" title="Alterar para modo escuro">
+        <img src="sun.png" id="theme-icon-light" style="display:none;" class="header-icon">
+        
+        <img src="moon.png" id="theme-icon-dark" class="header-icon">
+    </button>
+
+    
+    <div class="user-profile">
+        <span class="user-name">João Silva</span>
+        <button class="icon-btn-plain" title="Perfil">
+            <img src="user.png" alt="Perfil" class="header-icon">
+        </button>
+    </div>
+    
+    <button class="icon-btn-plain logout-btn" id="btnLogout" title="Sair">
+        <img src="exit.png" alt="Sair" class="header-icon">
+    </button>
+    </div>
+</header>
+
+<main class="container">
+    <h2 class="title">Selecione uma unidade</h2>
+
+    <div class="cards-grid" id="cardsGrid">
+
+        <div class="card card-diretor" data-escola="Escola Primeiros Passos" data-cargo="diretor">
+            <strong>Escola Primeiros Passos</strong>
+            <span class="badge">Diretor</span>
+        </div>
+
+        <div class="card card-professor" data-escola="Instituto Educar e Crescer" data-cargo="professor">
+            <strong>Instituto Educar e Crescer</strong>
+            <span class="badge">Professor</span>
+        </div>
+
+        <div class="card card-coordenador" data-escola="Colégio Horizonte Aberto" data-cargo="coordenador">
+            <strong>Colégio Horizonte Aberto</strong>
+            <span class="badge">Coordenador</span>
+        </div>
+
+    </div>
+</main>
+
+
+<div id="modalConfirmacao" class="modal">
+    <div class="modal-content">
+        <h3>Confirmar Acesso</h3>
+        <p id="modalTexto">Deseja entrar na unidade como <strong>Professor</strong>?</p>
+        <div class="modal-buttons">
+            <button id="btnCancelar" class="btn-secundario">Cancelar</button>
+            <button id="btnConfirmar" class="btn-primario">Entrar</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

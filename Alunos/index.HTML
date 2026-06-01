@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcolheMente - Lista de Alunos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<!-- BARRA DE NAVEGAÇÃO — visível só para diretor/coordenador (JS controla) -->
+
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="logo-container">
+        <img src="../Home/logo.png" alt="Logo" class="logo-img">
+        <span class="logo-text">AcolheMente</span>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="searchAlunos" placeholder="Buscar aluno por nome...">
+        <select id="filterTurma">
+            <option value="">Todas as Turmas</option>
+            <option value="4º Ano B">4º Ano B</option>
+            <option value="6º Ano B">6º Ano B</option>
+        </select>
+        <select id="filterPeriodo">
+            <option value="">Todos os Períodos</option>
+            <option value="Tarde">Tarde</option>
+            <option value="Integral">Integral</option>
+        </select>
+    </div>
+
+    <div class="actions">
+        <button id="theme-toggle" class="icon-btn-plain" title="Alternar Tema">
+            <img src="../Home/sun.png"  id="theme-icon-light" style="display:none;" class="header-icon" alt="Claro">
+            <img src="../Home/moon.png" id="theme-icon-dark"  class="header-icon" alt="Escuro">
+        </button>
+        <div class="user-profile" title="Ver Perfil">
+            <span class="user-name">João Silva</span>
+            <img src="../Home/user.png" class="header-icon" alt="Perfil">
+        </div>
+        <button class="icon-btn-plain logout-btn" id="btnLogout" title="Sair">
+            <img src="../Home/exit.png" class="header-icon" alt="Sair">
+        </button>
+    </div>
+</header>
+
+<nav class="subnav" id="subNav" style="display:none;">
+    <a href="../Alunos/index.HTML"  class="subnav-link active">📋 Alunos</a>
+    <a href="../CadastroAlunos/index.HTML" class="subnav-link">➕ Cadastrar Aluno</a>
+    <a href="../GestaoDeUsuario/index.HTML"  class="subnav-link">👥 Gestão de Usuários</a>
+</nav>
+
+<!-- CONTEÚDO -->
+<main class="container">
+    <h2 class="title">Alunos da Unidade</h2>
+
+    <div class="cards-grid">
+
+        <!-- Todos os dados do aluno ficam em data-* para o JS popular o modal -->
+        <div class="card aluno-f"
+             data-foto="aluno_feminino.png"
+             data-nome="Beatriz Oliveira Lima"
+             data-idade="9 anos"
+             data-ra="20240001"
+             data-turma="4º Ano B"
+             data-periodo="Tarde"
+             data-sexo="Feminino"
+             data-nascimento="12/03/2015"
+             data-cpf="000.000.000-00"
+             data-rg="00.000.000-0"
+             data-cep="01310-100"
+             data-rua="Av. Paulista"
+             data-numero="100"
+             data-complemento="Apto 21"
+             data-bairro="Bela Vista"
+             data-cidade="São Paulo / SP"
+             data-transtorno="TDAH"
+             data-nivel="Moderado"
+             data-medicacao="Ritalina"
+             data-recomendacoes="Redução de distrações no ambiente de sala. Tarefas em blocos curtos."
+             data-historico="Em 2023 apresentou crise de agitação durante prova. Resolvido com pausa de 10 min.">
+
+            <div class="student-photo">
+                <img src="aluno_feminino.png" alt="Foto Aluna">
+            </div>
+            <div class="card-header">
+                <strong>Beatriz Oliveira Lima</strong>
+                <span class="idade-badge">9 anos</span>
+            </div>
+            <div class="card-body">
+                <p><strong>Turma:</strong> 4º Ano B</p>
+                <p><strong>Período:</strong> Tarde</p>
+                <span class="tag-transtorno">TDAH</span>
+            </div>
+            <div class="card-footer">
+                <p><em>Recomendações: Redução de distrações...</em></p>
+            </div>
+            <div class="quick-obs">
+                <textarea class="quick-obs-input" placeholder="Observação rápida..."></textarea>
+                <button class="quick-obs-btn">Registrar</button>
+            </div>
+            <button class="btn-open-profile">Ver Perfil Completo</button>
+        </div>
+
+        <div class="card aluno-m"
+             data-foto="aluno_masculino.png"
+             data-nome="Pedro Gabriel Costa Silva"
+             data-idade="11 anos"
+             data-ra="20240002"
+             data-turma="6º Ano B"
+             data-periodo="Integral"
+             data-sexo="Masculino"
+             data-nascimento="05/07/2013"
+             data-cpf="111.111.111-11"
+             data-rg="11.111.111-1"
+             data-cep="04538-132"
+             data-rua="Rua Funchal"
+             data-numero="418"
+             data-complemento="—"
+             data-bairro="Vila Olímpia"
+             data-cidade="São Paulo / SP"
+             data-transtorno="Ansiedade"
+             data-nivel="Leve"
+             data-medicacao="Sem medicação"
+             data-recomendacoes="Pausas quando necessário. Evitar sobrecarga de atividades simultâneas."
+             data-historico="Sem episódios registrados anteriormente.">
+
+            <div class="student-photo">
+                <img src="aluno_masculino.png" alt="Foto Aluno">
+            </div>
+            <div class="card-header">
+                <strong>Pedro Gabriel Costa Silva</strong>
+                <span class="idade-badge">11 anos</span>
+            </div>
+            <div class="card-body">
+                <p><strong>Turma:</strong> 6º Ano B</p>
+                <p><strong>Período:</strong> Integral</p>
+                <span class="tag-transtorno">Ansiedade</span>
+            </div>
+            <div class="card-footer">
+                <p><em>Recomendações: Pausas quando necessário...</em></p>
+            </div>
+            <div class="quick-obs">
+                <textarea class="quick-obs-input" placeholder="Observação rápida..."></textarea>
+                <button class="quick-obs-btn">Registrar</button>
+            </div>
+            <button class="btn-open-profile">Ver Perfil Completo</button>
+        </div>
+
+    </div>
+</main>
+
+<!-- MODAL PERFIL COMPLETO — sempre ao final do body -->
+<div class="modal-overlay" id="modalAluno">
+    <div class="modal-content">
+
+        <button class="close-modal" id="fecharModal" title="Fechar">✕</button>
+
+        <div class="modal-top">
+            <img id="modalFoto" src="" class="modal-photo" alt="Foto do aluno">
+            <div class="modal-info">
+                <h2 id="modalNome"></h2>
+                <span class="idade-badge" id="modalIdade"></span>
+            </div>
+        </div>
+
+        <div class="modal-section">
+            <h3>Dados do Aluno</h3>
+            <div class="info-grid">
+                <div><label>RA</label><input type="text" id="modalRA" disabled></div>
+                <div><label>Turma</label><input type="text" id="modalTurma" disabled></div>
+                <div><label>Período</label><input type="text" id="modalPeriodo" disabled></div>
+                <div><label>Sexo</label><input type="text" id="modalSexo" disabled></div>
+                <div><label>Data de Nascimento</label><input type="text" id="modalDataNasc" disabled></div>
+                <div><label>CPF</label><input type="text" id="modalCPF" disabled></div>
+                <div><label>RG</label><input type="text" id="modalRG" disabled></div>
+            </div>
+        </div>
+
+        <div class="modal-section">
+            <h3>Endereço</h3>
+            <div class="info-grid">
+                <div><label>CEP</label><input type="text" id="modalCEP" disabled></div>
+                <div><label>Rua</label><input type="text" id="modalRua" disabled></div>
+                <div><label>Número</label><input type="text" id="modalNumero" disabled></div>
+                <div><label>Complemento</label><input type="text" id="modalComplemento" disabled></div>
+                <div><label>Bairro</label><input type="text" id="modalBairro" disabled></div>
+                <div><label>Cidade / UF</label><input type="text" id="modalCidadeUF" disabled></div>
+            </div>
+        </div>
+
+        <div class="modal-section">
+            <h3>Responsáveis</h3>
+            <div id="modalResponsaveis" class="responsaveis-lista"></div>
+        </div>
+
+        <div class="modal-section">
+            <h3>Informações Especiais</h3>
+            <div class="info-grid">
+                <div><label>Transtorno</label><input type="text" id="modalTranstorno" disabled></div>
+                <div><label>Nível</label><input type="text" id="modalNivel" disabled></div>
+                <div><label>Medicação</label><input type="text" id="modalMedicacao" disabled></div>
+            </div>
+            <div class="full-width">
+                <label>Recomendações / Estratégias</label>
+                <textarea id="modalRecomendacoes" disabled></textarea>
+            </div>
+        </div>
+
+        <div class="modal-section">
+            <h3>Histórico de Crises / Surtos</h3>
+            <div class="full-width">
+                <textarea id="modalHistorico" disabled></textarea>
+            </div>
+        </div>
+
+        <div class="modal-section">
+            <h3>Observações</h3>
+            <div id="listaObservacoes" class="lista-observacoes"></div>
+            <textarea id="novaObservacao" placeholder="Digite uma observação..."></textarea>
+            <button id="btnAdicionarObs" class="btn-obs">Adicionar Observação</button>
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

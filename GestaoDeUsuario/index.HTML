@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcolheMente - Gestão de Usuários</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+
+
+<body>
+
+
+
+    <!-- HEADER (padrão global) -->
+    <header class="header">
+        <div class="logo-container">
+            <img src="../Home/logo.png" class="logo-img" alt="Logo AcolheMente">
+            <span class="logo-text">AcolheMente</span>
+        </div>
+
+        <div class="actions">
+            <button id="theme-toggle" class="icon-btn-plain" title="Alternar Tema">
+                <img src="../Home/sun.png" id="theme-icon-light" style="display:none;" class="header-icon" alt="Claro">
+                <img src="../Home/moon.png" id="theme-icon-dark" class="header-icon" alt="Escuro">
+            </button>
+
+            <div class="user-profile">
+                <span class="user-name" id="nomeUsuarioLogado">João Silva</span>
+                <img src="../Home/user.png" class="header-icon" alt="Foto do Usuário">
+            </div>
+
+            <button id="btnLogout" class="icon-btn-plain logout-btn" title="Sair">
+                <img src="../Home/exit.png" class="header-icon" alt="Sair">
+            </button>
+        </div>
+    </header>
+
+    <nav class="subnav" id="subNav" style="display:none;">
+    <a href="../Alunos/index.html"          class="subnav-link">📋 Alunos</a>
+    <a href="../CadastroAlunos/index.html"  class="subnav-link">➕ Cadastrar Aluno</a>
+    <a href="../GestaoDeUsuario/index.html" class="subnav-link active">👥 Gestão de Usuários</a>
+    </nav>
+
+    <main class="container">
+
+        <!-- AVISO DE ACESSO NEGADO (visível só se não for diretor/coordenador) -->
+        <div id="acessoNegado" class="acesso-negado" style="display:none;">
+            <span class="acesso-negado-icon">🔒</span>
+            <h2>Acesso Restrito</h2>
+            <p>Esta área é exclusiva para Diretores e Coordenadores.</p>
+        </div>
+
+        <!-- CONTEÚDO PRINCIPAL (visível só para diretor/coordenador) -->
+        <div id="conteudoPrincipal">
+
+            <div class="page-header">
+                <div>
+                    <h2 class="title">Gestão de Usuários</h2>
+                    <p class="subtitle">Gerencie coordenadores e professores da unidade</p>
+                </div>
+                <button class="btn-primario" id="btnNovoUsuario">+ Novo Usuário</button>
+            </div>
+
+            <!-- BARRA DE BUSCA E FILTROS -->
+            <div class="toolbar">
+                <input type="text" id="searchUsuarios" placeholder="Buscar por nome ou e-mail..." class="search-input">
+                <select id="filterCargo" class="filter-select">
+                    <option value="">Todos os Cargos</option>
+                    <option value="coordenador">Coordenador</option>
+                    <option value="professor">Professor</option>
+                </select>
+                <select id="filterStatus" class="filter-select">
+                    <option value="">Todos os Status</option>
+                    <option value="ativo">Ativo</option>
+                    <option value="inativo">Inativo</option>
+                </select>
+            </div>
+
+            <!-- TABELA DE USUÁRIOS -->
+            <div class="table-wrapper">
+                <table class="users-table" id="tabelaUsuarios">
+                    <thead>
+                        <tr>
+                            <th>Usuário</th>
+                            <th>Cargo</th>
+                            <th>E-mail</th>
+                            <th>Telefone</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyUsuarios">
+                        <!-- Preenchido pelo JS -->
+                    </tbody>
+                </table>
+
+                <p class="empty-msg" id="emptyMsg" style="display:none;">Nenhum usuário encontrado.</p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- MODAL: CRIAR / EDITAR USUÁRIO -->
+    <div id="modalUsuario" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitulo">Novo Usuário</h3>
+                <button class="btn-fechar" id="btnFecharModal" title="Fechar">×</button>
+            </div>
+
+            <form id="formUsuario">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="inputNome">Nome Completo <span class="obrigatorio">*</span></label>
+                        <input type="text" id="inputNome" placeholder="Nome completo" maxlength="60" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="inputCargo">Cargo <span class="obrigatorio">*</span></label>
+                            <select id="inputCargo" required>
+                                <option value="">Selecione...</option>
+                                <option value="coordenador">Coordenador</option>
+                                <option value="professor">Professor</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="inputStatus">Status <span class="obrigatorio">*</span></label>
+                            <select id="inputStatus" required>
+                                <option value="ativo">Ativo</option>
+                                <option value="inativo">Inativo</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="inputEmail">E-mail <span class="obrigatorio">*</span></label>
+                        <input type="email" id="inputEmail" placeholder="email@escola.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="inputTelefone">Telefone</label>
+                        <input type="tel" id="inputTelefone" placeholder="(00) 00000-0000" class="mask-tel" maxlength="15">
+                    </div>
+
+                    <!-- Campo senha só aparece na criação -->
+                    <div class="form-group" id="grupoCampoSenha">
+                        <label for="inputSenha">Senha Inicial <span class="obrigatorio">*</span></label>
+                        <input type="password" id="inputSenha" placeholder="Mínimo 6 caracteres" minlength="6">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secundario" id="btnCancelarModal">Cancelar</button>
+                    <button type="submit" class="btn-primario" id="btnSalvarUsuario">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: CONFIRMAR EXCLUSÃO -->
+    <div id="modalExcluir" class="modal">
+        <div class="modal-content modal-content-sm">
+            <h3>Confirmar Exclusão</h3>
+            <p id="textoExcluir">Deseja excluir o usuário <strong id="nomeExcluir"></strong>?<br>
+            <small>Esta ação não pode ser desfeita.</small></p>
+            <div class="modal-footer">
+                <button class="btn-secundario" id="btnCancelarExcluir">Cancelar</button>
+                <button class="btn-perigo" id="btnConfirmarExcluir">Excluir</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

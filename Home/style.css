@@ -1,0 +1,321 @@
+/* 1. RESET E BASE */
+
+:root {
+    --bg-color: #f8fafc;
+    --header-bg: linear-gradient(135-deg, #6a11cb 0%, #2575fc 100%);
+    --text-color: #1e293b;
+    --card-bg: #ffffff;
+    --card-border: #e2e8f0;
+    --modal-border: #6a11cb;
+}
+
+[data-theme="dark"] {
+    --bg-color: #0f172a; /* Azul marinho muito escuro, melhor que preto puro */
+    --header-bg: #1e293b; 
+    --text-color: #f1f5f9;
+    --card-bg: #1e293b;
+    --card-border: #334155;
+    --modal-border: #818cf8; /* Um roxo mais claro para brilhar no escuro */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background 0.3s, color 0.3s; /* Transição suave */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 2. HEADER */
+.header {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    background: linear-gradient(135deg, #6a11cb, #1e3c72, #2a7bff);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    color: white;
+}
+
+.header-icon {
+    width: 30px;  /* Ajuste conforme preferir o tamanho */
+    height: 30px;
+    object-fit:cover;
+    /* Se os seus ícones forem pretos e você quiser que fiquem brancos via código: */
+    /* filter: brightness(0) invert(1); */
+}
+
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-img {
+    width: 80px; /* Mantém o tamanho que você já estava usando */
+    height: 90px;
+    object-fit: contain; /* Garante que a logo não estique de forma feia */
+    border-radius: 8px; /* Mantém o arredondamento se desejar */
+}
+
+
+.logo-text {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* 3. BUSCA E AÇÕES (Atualizado) */
+.search-box input {
+    width: 400px;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: none;
+    outline: none;
+    transition: 0.3s;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.search-box input:focus {
+    width: 450px;
+    background: #fff;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* Aumentei um pouco o espaço geral */
+}
+
+/* Container do Perfil (Nome + Ícone) */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Espaço entre nome e ícone */
+}
+
+/* Estilo do Nome do Usuário */
+.user-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: white; /* Cor branca para contrastar com o gradiente */
+    letter-spacing: 0.3px;
+}
+
+/* Novo estilo de botão: Plano, sem fundo e sem borda */
+.icon-btn-plain {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+/* Hover nos ícones planos */
+.icon-btn-plain:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px); /* Efeito suave de subir ao passar o mouse */
+}
+
+/* Destaque opcional para o botão de sair no hover */
+.logout-btn:hover {
+    color: #ff4d4d; /* Fica vermelhinho suave ao passar o mouse */
+    background-color: rgba(255, 77, 77, 0.1); /* Fundo avermelhado bem leve */
+}
+
+/*Coisa pra confirmação*/
+/* Container que centraliza o modal na tela */
+.modal {
+    display: none; /* Escondido por padrão, aberto via JS com 'flex' */
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Fundo escurecido */
+    justify-content: center; align-items: center;
+    z-index: 1000;
+}
+
+/* --- A CAIXA BRANCA DO MODAL --- */
+.modal-content {
+    background-color: var(--card-bg);
+    padding: 30px;
+    
+    /* NOVO: Borda Roxa/Azul para combinar com o site */
+    border: 2px solid var(--modal-border); /* Roxo principal do cabeçalho */
+    
+    /* Ajuste de Arredondamento para ficar mais suave */
+    border-radius: 20px; /* Um pouco mais arredondado que antes */
+    
+    text-align: center;
+    
+    /* Mantendo a sombra para profundidade */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    
+    /* Garante que o modal não ocupe a tela toda em celulares */
+    max-width: 90%; 
+}
+
+/* Título e Texto dentro do modal */
+.modal-content h3 {
+    margin-bottom: 15px;
+    font-size: 20px;
+
+    color: var(--text-color);
+}
+
+.modal-content p {
+    margin-bottom: 25px;
+    font-size: 16px;
+    
+    color: var(--text-color);
+}
+
+/* --- BOTÕES DO MODAL --- */
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+/* Botão 'Entrar' (Roxo/Azul do site) */
+.btn-primario {
+    background: #6a11cb; /* Roxo principal do cabeçalho */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-primario:hover {
+    background: #1e3c72; /* Azul escuro do cabeçalho no hover */
+    transform: translateY(-2px);
+}
+
+/* Botão 'Cancelar' (Cinza suave) */
+.btn-secundario {
+    background: #f1f5f9;
+    color: #64748b;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-secundario:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+/* 4. GRID E ESTRUTURA */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 50px 20px;
+}
+
+.title {
+    margin-bottom: 35px;
+    font-size: 26px;
+    color: var(--text-color); 
+}
+
+.cards-grid {
+    display: grid;
+    /* Aumentado de 240px para 320px para os cards ficarem maiores */
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); 
+    gap: 30px;
+}
+
+/* 5. O CARD (A CORREÇÃO ESTÁ AQUI) */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 40px 30px; /* Aumentado o padding interno */
+    border-radius: 20px; /* Bordas um pouco mais arredondadas para cards grandes */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center; /* Garante centralização de nomes longos */
+    cursor: pointer;
+    min-height: 250px; /* Altura mínima garantida */
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.card-icon {
+    font-size: 44px;
+    margin-bottom: 15px;
+}
+
+.card strong {
+    font-size: 22px; /* Nome da escola maior */
+    line-height: 1.3;
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+/* 6. BADGES */
+.badge {
+    margin-top: 15px; /* Espaço maior para o nome */
+    padding: 8px 20px; /* Badge levemente maior */
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* 7. VARIAÇÕES POR CARGO (COM HOVER FUNCIONANDO) */
+
+/* Diretor */
+.card-diretor { border-color: #f3e8ff; }
+.card-diretor:hover {
+    background-color: #b39ec9 ; 
+    border-color: #7e22ce !important;
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(126, 34, 206, 0.15);
+}
+.card-diretor .badge { background: #f3e8ff; color: #7e22ce; }
+.cards-grid .card-diretor:hover { background-color: #b39ec9; }
+
+/* Coordenador */
+.card-coordenador { border-color: #eef2ff; }
+.card-coordenador:hover {
+    background-color: #a7a1e2 !important; 
+    border-color: #4338ca !important;
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(67, 56, 202, 0.15);
+}
+.card-coordenador .badge { background: #eef2ff; color: #4338ca; }
+
+/* Professor */
+.card-professor { border-color: #e0f2fe; }
+.card-professor:hover {
+    background-color: #a6c7da !important; 
+    border-color: #0369a1 !important;
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(3, 105, 161, 0.15);
+}
+.card-professor .badge { background: #e0f2fe; color: #0369a1; }
+
+/* Feedback de Clique */
+.card:active {
+    transform: scale(0.95);
+}
